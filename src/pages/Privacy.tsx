@@ -75,7 +75,7 @@ export default function Privacy() {
         <p>I share information only with service providers that help run this website, and only as needed:</p>
         <ul>
           <li>
-            <strong>EmailJS</strong> — delivers form submissions to my email. See{' '}
+            <strong>EmailJS</strong> — delivers form submissions to my email. It is set not to keep a copy of what you submit; it keeps only basic delivery records (such as the time and whether the email was sent). See{' '}
             <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">
               EmailJS's privacy policy
             </a>

@@ -127,7 +127,7 @@ export const site = {
     /** U.S. state whose laws govern the Terms of Use, e.g. 'Massachusetts'. */
     governingState: '',
     /** Update this date whenever you change the privacy policy or terms. */
-    lastUpdated: '2026-12-29',
+    lastUpdated: '2026-12-30',
     /** Ask AI companies not to crawl your photos (robots.txt). Recommended. */
     blockAiCrawlers: true,
   },
