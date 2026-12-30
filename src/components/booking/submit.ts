@@ -49,7 +49,7 @@ async function sendViaEmailJS(kind: FormKind, params: Record<string, string>): P
         template_params: {
           ...dash(params),
           logo_url: new URL(asset('branding/email-wordmark.png'), window.location.origin).href,
-          submitted_at: new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZoneName: 'short' }),
+          submitted_at: new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'long' }),
         },
       },
       {},
