@@ -15,6 +15,8 @@ The EmailJS **public key** is made to be used in websites, so it's fine in the c
 
 ## EmailJS dashboard settings
 
+The EmailJS **account** is signed in with the separate Gmail you use for website sign-ups. The **sending** Gmail is theggvisualz@gmail.com. Current IDs: service `service_e3npcly`, booking template `template_dvg98wx` ("GG Visualz - Booking request"), contact template `template_ojiwkgf` ("GG Visualz - Contact message").
+
 - **Email service:** Gmail, connected to theggvisualz@gmail.com. EmailJS sends *from* that Gmail account *to* that Gmail account.
 - **Templates:** one for bookings, one for contact messages (the free plan allows 2). In each template:
   - **To email:** `theggvisualz@gmail.com`
@@ -22,6 +24,7 @@ The EmailJS **public key** is made to be used in websites, so it's fine in the c
   - **Reply to:** `{{reply_to}}`, so hitting Reply answers the customer
   - **Subject:** `{{subject}}`
   - **Content:** paste the matching file from `/email-templates` into the code editor.
+  - **Settings → Do not save private data:** on, so customers' details aren't kept in EmailJS's history.
 
 To change a design, edit the file in `/email-templates`, then paste it into the matching EmailJS template again. Keep the `{{variable}}` names as they are: they're filled in by `submit.ts`, `BookingWizard.tsx` and `Contact.tsx`.
 
