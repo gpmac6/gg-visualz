@@ -1,0 +1,38 @@
+node_modules/
+dist/
+
+# Generated from /photos by `npm run photos` (rebuilt automatically)
+public/photography/
+src/generated/
+
+# Never commit RAW files, editing catalogs, or private client work
+*.CR2
+*.CR3
+*.NEF
+*.ARW
+*.RAF
+*.ORF
+*.RW2
+*.DNG
+*.cr2
+*.cr3
+*.nef
+*.arw
+*.raf
+*.orf
+*.rw2
+*.dng
+*.psd
+*.lrcat
+*.lrdata/
+private/
+photos/**/private/
+
+# Secrets — never commit these
+.env
+.env.*
+*.pem
+
+.DS_Store
+*.log
+*.tmp

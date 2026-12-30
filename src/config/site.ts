@@ -1,0 +1,114 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  GG VISUALZ — MAIN WEBSITE SETTINGS
+ * ─────────────────────────────────────────────────────────────
+ *  Edit the text between the quotes. Leave a value as '' (empty)
+ *  and the website automatically hides it.
+ *
+ *  Photos are paths inside the /photos folder, e.g.
+ *  'featured/hero-01.jpg'. See docs/MANAGING-CONTENT.md.
+ * ─────────────────────────────────────────────────────────────
+ */
+import type { FeaturedPhoto } from '../lib/types.ts'
+
+export const site = {
+  brand: {
+    name: 'GG Visualz',
+    display: 'GG VISUALZ',
+    slogan: 'BEYOND THE GAME.',
+    secondarySlogan: 'Every play. Every emotion. Every moment.',
+    /**
+     * Official logo: put your logo file in /public/branding/ and write its
+     * file name here, e.g. 'branding/official-logo.svg'.
+     * Leave '' to use the temporary GG Visualz wordmark.
+     */
+    officialLogo: '',
+  },
+
+  /**
+   * Full website address. Leave '' while using GitHub Pages — it's filled in
+   * automatically. Set it once you connect a custom domain, e.g.
+   * 'https://www.ggvisualz.com'
+   */
+  url: '',
+
+  photographer: {
+    /** Your name as you want it shown, e.g. 'Alex Smith'. '' hides it. */
+    name: '',
+    /** Professional photo of you (path inside /photos), e.g. 'about/portrait.jpg' */
+    portrait: '',
+    portraitAlt: 'The photographer behind GG Visualz',
+  },
+
+  /** General area you cover, e.g. 'Greater Boston, MA'. Used on the site and for local search. */
+  serviceArea: '',
+
+  contact: {
+    /** Public email shown on the Contact page. '' hides it. Consider a dedicated brand email. */
+    email: 'theggvisualz@gmail.com',
+    /** Public phone number. '' hides it. */
+    phone: '',
+  },
+
+  /**
+   * Booking + contact forms are delivered by Formspree (https://formspree.io).
+   * Paste ONLY the form ID — the part after /f/ in your Formspree endpoint,
+   * e.g. endpoint https://formspree.io/f/xyzabcd  →  formspreeId: 'xyzabcd'
+   * This ID is safe to publish. Never put passwords or API keys in this file.
+   */
+  forms: {
+    formspreeId: '',
+  },
+
+  /** Social links. Paste full URLs. Empty ones are hidden. */
+  social: {
+    instagram: '',
+    tiktok: '',
+    facebook: '',
+    youtube: '',
+    x: '',
+    threads: '',
+  },
+  /** Your public handle, e.g. '@ggvisualz' — used for photo credit requests. */
+  socialHandle: '',
+
+  hero: {
+    label: 'SPORTS PHOTOGRAPHY',
+    headline: 'BEYOND THE GAME.',
+    supporting: 'Capturing the intensity, emotion, and unforgettable moments of sports.',
+    primaryCta: 'BOOK A SHOOT',
+    secondaryCta: 'EXPLORE MY WORK',
+    /**
+     * Hero background photo(s). One photo = still image. Two or more = slow
+     * cinematic slideshow. Use your strongest action shots (landscape works best).
+     */
+    photos: [] as { src: string; alt: string }[],
+  },
+
+  /** Photos for the "THROUGH MY LENS." section on the homepage (6–10 is ideal). */
+  featured: [] as FeaturedPhoto[],
+
+  /** Behind-the-scenes photos of you working (paths inside /photos). */
+  sidelinePhotos: [] as { src: string; alt: string }[],
+
+  seo: {
+    title: 'GG Visualz — Sports Photography',
+    description:
+      'GG Visualz is a sports photography brand capturing the action, emotion, and unforgettable moments of the game. Book game, athlete, team, and tournament coverage.',
+    /** Image shown when your site is shared (path inside /photos). '' uses the branded card. */
+    shareImage: '',
+  },
+
+  legal: {
+    /** Legal name of the person or business that runs GG Visualz (for the privacy policy). */
+    operatorName: '',
+    /** U.S. state whose laws govern the Terms of Use, e.g. 'Massachusetts'. */
+    governingState: '',
+    /** Update this date whenever you change the privacy policy or terms. */
+    lastUpdated: '2026-12-29',
+    /** Ask AI companies not to crawl your photos (robots.txt). Recommended. */
+    blockAiCrawlers: true,
+  },
+}
+
+export type Site = typeof site

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%GG_TITLE%</title>
+    <meta name="description" content="%GG_DESCRIPTION%" />
+    <meta name="theme-color" content="%GG_COLOR%" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Ask AI crawlers not to use these photographs (also enforced in robots.txt) -->
+    <meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai" />
+    <!--GG_SEO-->
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+    <!--GG_THEME-->
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;font-family:system-ui;color:#f5f5f5;background:#101010">
+        %GG_NAME% — Sports Photography. Please enable JavaScript to view the portfolio and booking form.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

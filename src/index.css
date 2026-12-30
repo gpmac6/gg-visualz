@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/* Fallback values — the real values are injected from src/config/theme.ts */
+:root {
+  --gg-black: #101010;
+  --gg-charcoal: #242424;
+  --gg-white: #f5f5f5;
+  --gg-accent: #d8fa36;
+  --gg-muted: #a6a6a6;
+  --gg-font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --gg-font-body: 'Inter Variable', system-ui, sans-serif;
+  --gg-grain: 0.05;
+}
+
+@theme inline {
+  --color-ink: var(--gg-black);
+  --color-coal: var(--gg-charcoal);
+  --color-paper: var(--gg-white);
+  --color-volt: var(--gg-accent);
+  --color-mute: var(--gg-muted);
+  --font-display: var(--gg-font-display);
+  --font-sans: var(--gg-font-body);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+@layer base {
+  html {
+    background: var(--gg-black);
+    color: var(--gg-white);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply font-sans bg-ink text-paper;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--gg-accent);
+    color: var(--gg-black);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gg-accent);
+    outline-offset: 3px;
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--gg-font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+  }
+  .display-italic {
+    font-family: var(--gg-font-display);
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+  }
+  .eyebrow {
+    font-family: var(--gg-font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12;
+  }
+  .text-outline {
+    -webkit-text-stroke: 1.5px currentColor;
+    color: transparent;
+  }
+  .field {
+    @apply w-full bg-transparent border-0 border-b-2 border-paper/25 px-0 py-3 text-base text-paper placeholder:text-paper/35 transition-colors duration-200;
+    border-radius: 0;
+  }
+  .field:hover {
+    @apply border-paper/45;
+  }
+  .field:focus {
+    @apply outline-none border-volt;
+  }
+  .field[aria-invalid='true'] {
+    border-color: #ff6b5b;
+  }
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 14px) 55%,
+      calc(100% - 9px) 55%;
+    background-size:
+      5px 5px,
+      5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2rem;
+  }
+  select.field option {
+    background: var(--gg-charcoal);
+    color: var(--gg-white);
+  }
+  input[type='date'].field::-webkit-calendar-picker-indicator,
+  input[type='time'].field::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.7;
+  }
+  .prose-legal h2 {
+    @apply font-display font-extrabold uppercase leading-[0.9] mt-14 mb-4 text-3xl sm:text-4xl;
+  }
+  .prose-legal h3 {
+    @apply mt-8 mb-2 font-semibold text-paper;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply text-paper/75 leading-relaxed;
+  }
+  .prose-legal p {
+    @apply mb-4;
+  }
+  .prose-legal ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-volt;
+  }
+  .prose-legal a {
+    @apply text-volt underline underline-offset-4;
+  }
+}
+
+/* Film grain — subtle, fixed, never blocks clicks */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: var(--gg-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -1%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-line {
+  animation: scroll-line 2.2s var(--ease-snap) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after,
+  .scroll-line {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
