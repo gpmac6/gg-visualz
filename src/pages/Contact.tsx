@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, LoaderCircle, Mail, Phone, Check } from 'lucide-react'
 import PageHeader from '../components/ui/PageHeader.tsx'
 import { Checkbox, SelectField, TextArea, TextField } from '../components/booking/fields.tsx'
-import { isEmail, submitToFormspree } from '../components/booking/submit.ts'
+import { isEmail, sendForm } from '../components/booking/submit.ts'
 import { FaqSection } from '../components/home/Sections.tsx'
 import { site } from '../config/site.ts'
 import { socials } from '../lib/content.ts'
@@ -57,15 +57,28 @@ function ContactForm() {
     }
     setStatus('sending')
     const topicLabel = topics.find((t) => t.value === v.topic)?.label ?? v.topic
-    const res = await submitToFormspree({
-      _subject: `GG Visualz — ${topicLabel} — ${v.name.trim()}`,
-      email: v.email.trim(),
-      Name: v.name.trim(),
-      Email: v.email.trim(),
-      Topic: topicLabel,
-      ...(v.photoLink.trim() ? { 'Photo link(s)': v.photoLink.trim() } : {}),
-      Message: v.message.trim(),
-      'Submitted at': new Date().toISOString(),
+    const subject = `GG Visualz — ${topicLabel} — ${v.name.trim()}`
+    const res = await sendForm('contact', {
+      email: {
+        subject,
+        reply_to: v.email.trim(),
+        topic: topicLabel,
+        customer_name: v.name.trim(),
+        first_name: v.name.trim().split(/\s+/)[0] ?? '',
+        customer_email: v.email.trim(),
+        photo_links: v.photoLink,
+        message: v.message.trim(),
+      },
+      formspree: {
+        _subject: subject,
+        email: v.email.trim(),
+        Name: v.name.trim(),
+        Email: v.email.trim(),
+        Topic: topicLabel,
+        ...(v.photoLink.trim() ? { 'Photo link(s)': v.photoLink.trim() } : {}),
+        Message: v.message.trim(),
+        'Submitted at': new Date().toISOString(),
+      },
     })
     if (res.ok) setStatus('sent')
     else {

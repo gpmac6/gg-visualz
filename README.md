@@ -12,7 +12,7 @@ Everything you'll want to change lives in **`src/config/`**, and the photos live
 
 | What | Where |
 |---|---|
-| Your name, service area, contact info, socials, hero and featured photos, Formspree ID | `src/config/site.ts` |
+| Your name, service area, contact info, socials, hero and featured photos, EmailJS keys + Formspree ID | `src/config/site.ts` |
 | Biography, "what to expect", equipment | `src/config/about.ts` |
 | Portfolio collections (games, teams, tournaments) | `src/config/collections.ts` |
 | Services and prices | `src/config/services.ts` |
@@ -57,7 +57,7 @@ npm run brand        # regenerate the temporary logo, favicon, icons, share card
 - `src/lib/content.ts` merges the config files, hides anything empty or unpublished, and only swaps in labelled placeholders in preview mode.
 - `scripts/postbuild.mjs` writes a real `index.html` for every route (so refreshes and shared links work on GitHub Pages without 404s), each with its own title, description, Open Graph and JSON-LD. It also writes `404.html`, `sitemap.xml` and `robots.txt` (which blocks AI crawlers if enabled).
 - The homepage lens section (`src/components/home/LensReveal.tsx`) uses the lens photo in `public/media/`, cut out from `design/lens-source.png` by `npm run lens` (`scripts/build-lens.mjs`). It runs on plain CSS transforms, so it works on phones too; visitors with reduced motion turned on get a still version.
-- Forms post to Formspree from the browser. No API keys or credentials are in this repo, and none are needed.
+- Forms send branded emails through EmailJS from the browser (only its public key is in the code, which is designed for that), with Formspree as an automatic backup. No private keys or passwords are in this repo. See docs/EMAILJS-SETUP.md.
 
 ### Project structure
 ```

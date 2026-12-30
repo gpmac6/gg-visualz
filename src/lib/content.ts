@@ -68,7 +68,10 @@ export const socials = (
   .map(([key, label]) => ({ key, label, url: site.social[key] }))
   .filter((s) => s.url.trim().length > 0)
 
-export const formsReady = site.forms.formspreeId.trim().length > 0
+const ejs = site.forms.emailjs
+export const emailjsReady = [ejs.publicKey, ejs.serviceId, ejs.bookingTemplateId, ejs.contactTemplateId].every((v) => v.trim().length > 0)
+export const formspreeReady = site.forms.formspreeId.trim().length > 0
+export const formsReady = emailjsReady || formspreeReady
 
 export const hasAboutDetail = about.background.length + about.passion.length + about.approach.length > 0
 

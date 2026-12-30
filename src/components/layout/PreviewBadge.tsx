@@ -11,7 +11,7 @@ export default function PreviewBadge() {
       </summary>
       <div className="px-3 pb-3">
         Placeholders are visible only to you. Public visitors never see them.
-        {!formsReady && <span className="mt-1 block text-[#ffb4a8]">Booking form not connected yet — add your Formspree ID in src/config/site.ts.</span>}
+        {!formsReady && <span className="mt-1 block text-[#ffb4a8]">Booking form not connected yet — add your EmailJS or Formspree details in src/config/site.ts.</span>}
         {!import.meta.env.DEV && (
           <a className="mt-1 block underline" href="?preview=0">
             Exit preview

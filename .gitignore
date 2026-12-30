@@ -36,3 +36,6 @@ photos/**/private/
 .DS_Store
 *.log
 *.tmp
+
+# Local previews of the email templates
+email-templates/preview/

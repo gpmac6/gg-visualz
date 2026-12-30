@@ -7,6 +7,7 @@
  *
  * Outputs (committed to the repo):
  *   public/branding/*.svg          wordmark + monogram, light & dark variations
+ *   public/branding/email-wordmark.png   PNG wordmark for the notification emails
  *   public/favicon.svg, public/icon-*.png, public/apple-touch-icon.png
  *   public/og-default.jpg          1200×630 share card
  *   src/components/brand/brandPaths.ts   path data used by the <Logo> component
@@ -171,4 +172,10 @@ await writeFile(
     2,
   ),
 )
+// PNG wordmark for emails (most email apps, Gmail included, don't show SVG images).
+await sharp(Buffer.from(wordmarkSvg(C.white, C.accent)), { density: 600 })
+  .resize({ width: 480 })
+  .png({ compressionLevel: 9 })
+  .toFile(path.join(root, 'public/branding/email-wordmark.png'))
+
 console.log('Brand assets generated.')

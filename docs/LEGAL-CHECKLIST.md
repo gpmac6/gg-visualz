@@ -6,12 +6,12 @@
 
 | Area | What the site does |
 |---|---|
-| **Privacy policy** | `/privacy`: plain-English policy covering what's collected, why, who processes it (Formspree, GitHub), retention, deletion requests, kids' privacy, and Do Not Track. Linked from the footer and both forms. |
+| **Privacy policy** | `/privacy`: plain-English policy covering what's collected, why, who processes it (EmailJS, Formspree, Gmail, GitHub), retention, deletion requests, kids' privacy, and Do Not Track. Linked from the footer and both forms. |
 | **Terms of use** | `/terms`: copyright ownership, no reuse or AI training without permission, booking requests aren't contracts, trademark notice, disclaimers. |
 | **Minors (COPPA)** | The site isn't directed to children under 13. Forms require confirming you're 18+ or a parent/guardian. The booking form asks only for a jersey number and team; an athlete's name is optional. |
 | **Consent** | Required checkbox on both forms linking to the Privacy Policy. |
 | **No tracking** | No analytics, ad pixels or tracking cookies, so **no cookie banner is legally needed**. Fonts are self-hosted, so no Google Fonts IP sharing. |
-| **No stored submissions** | Nothing is stored on the website. Forms go to your email via Formspree. |
+| **No stored submissions** | Nothing is stored on the website. Forms go to your email via EmailJS (Formspree as backup). |
 | **Photo privacy** | All metadata (including GPS) is stripped from published images. RAW, PSD and `private/` folders are git-ignored. |
 | **Photo removal** | Footer link plus a "Photo removal request" option on the Contact page. |
 | **Copyright notice** | Footer: "All photographs © … All rights reserved." |
@@ -37,5 +37,5 @@
 6. **Model releases.** Editorial or portfolio display of public sporting events is generally fine in the U.S. But **using an identifiable person's photo in advertising** (for example, promoting your own business on a flyer or paid ad) usually needs a signed model release, and for **minors**, a parent's signature.
 7. **Be extra careful with minors.** Never publish full names, schools *and* jersey numbers together for under-18 athletes, honor every removal request quickly, and never post anything that reveals a child's location or schedule.
 8. **Only publish what you have rights to.** Don't post client-paid private galleries without permission, or photos where a contract says otherwise.
-9. **Delete old form data.** Periodically clear old submissions in Formspree and your inbox once you no longer need them.
+9. **Delete old form data.** Periodically clear old submissions in EmailJS history, Formspree and your inbox once you no longer need them.
 10. **Insurance (optional).** General liability and equipment insurance protects you and your gear at events.

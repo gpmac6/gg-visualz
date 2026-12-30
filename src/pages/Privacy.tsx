@@ -53,7 +53,7 @@ export default function Privacy() {
         <h3>Information collected automatically</h3>
         <p>
           This website does not use analytics, advertising pixels, or tracking cookies. The site is hosted on GitHub Pages, which may automatically log technical
-          information such as your IP address and browser type for security and operational purposes. The forms are processed by Formspree, which receives the
+          information such as your IP address and browser type for security and operational purposes. The forms are processed by EmailJS (with Formspree as a backup), which receive the
           information you submit along with technical data such as your IP address to deliver the message and prevent spam.
         </p>
         <p>
@@ -75,7 +75,14 @@ export default function Privacy() {
         <p>I share information only with service providers that help run this website, and only as needed:</p>
         <ul>
           <li>
-            <strong>Formspree</strong> — processes form submissions and delivers them to my email. See{' '}
+            <strong>EmailJS</strong> — delivers form submissions to my email. See{' '}
+            <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">
+              EmailJS's privacy policy
+            </a>
+            .
+          </li>
+          <li>
+            <strong>Formspree</strong> — a backup that delivers form submissions to my email if EmailJS is unavailable. See{' '}
             <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">
               Formspree's privacy policy
             </a>
@@ -89,7 +96,7 @@ export default function Privacy() {
             .
           </li>
           <li>
-            <strong>My email provider</strong> — stores the messages I receive.
+            <strong>My email provider (Google Gmail)</strong> — sends and stores the messages I receive.
           </li>
         </ul>
         <p>I may also disclose information if required by law, or to protect the rights and safety of others.</p>

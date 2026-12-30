@@ -1,5 +1,7 @@
 # Connect the booking form to your email (Formspree)
 
+> The forms now send branded emails through EmailJS first (see [EMAILJS-SETUP.md](EMAILJS-SETUP.md)). Formspree, set up below, is the automatic backup.
+
 GitHub Pages can only host files; it can't send email. **Formspree** receives the booking and contact forms and emails them to you. Visitors never leave the site or open their email app.
 
 **⏱ About 5 minutes. You need to do this yourself,** because it involves creating an account and verifying your email.

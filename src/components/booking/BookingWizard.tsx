@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, LoaderCircle, Pencil } from 'lucide-react'
 import { services, getService } from '../../lib/content.ts'
 import { sports } from '../../config/sports.ts'
 import { Checkbox, SelectField, TextArea, TextField } from './fields.tsx'
-import { isEmail, isPhone, submitToFormspree, todayISO } from './submit.ts'
+import { isEmail, isPhone, sendForm, todayISO, type FormPayload } from './submit.ts'
 import BookingSuccess from './BookingSuccess.tsx'
 import type { Service } from '../../lib/types.ts'
 
@@ -195,16 +195,43 @@ export default function BookingWizard() {
     setStep(next)
   }
 
-  const payload = useMemo(() => {
-    const out: Record<string, string> = {
-      _subject: `GG Visualz — New Booking Request — ${sportName(v)} — ${v.name.trim()}`,
-      email: v.email.trim(), // Formspree uses this as the reply-to address
-    }
-    for (const [k, val] of summary(v)) out[k === 'Name' ? 'Customer name' : k === 'Email' ? 'Customer email' : k] = val
+  const payload = useMemo((): FormPayload => {
+    const subject = `GG Visualz — New Booking Request — ${sportName(v)} — ${v.name.trim()}`
+    const consent = 'Confirmed 18+ or parent/guardian; agreed to Privacy Policy'
+    const rows = summary(v)
+    const s = Object.fromEntries(rows) as Record<string, string | undefined>
+
+    // Plain label → value version, for the Formspree backup.
+    const formspree: Record<string, string> = { _subject: subject, email: v.email.trim() /* Formspree's reply-to */ }
+    for (const [k, val] of rows) formspree[k === 'Name' ? 'Customer name' : k === 'Email' ? 'Customer email' : k] = val
     const now = new Date()
-    out['Submitted at'] = `${now.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'long' })} (${now.toISOString()})`
-    out['Consent'] = 'Confirmed 18+ or parent/guardian; agreed to Privacy Policy'
-    return out
+    formspree['Submitted at'] = `${now.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'long' })} (${now.toISOString()})`
+    formspree['Consent'] = consent
+
+    // Variables for the branded EmailJS template (email-templates/booking.html).
+    const detailKeys = ['Team', 'Opponent', 'Athlete name', 'Jersey number', 'How to spot the athlete', 'Tournament / event', 'Number of days', 'Organization', 'Games / events', 'Number of athletes', 'Request']
+    const email: Record<string, string> = {
+      subject,
+      reply_to: v.email.trim(),
+      service: s['Service'] ?? '',
+      sport: s['Sport'] ?? '',
+      date: s['Requested date'] ?? '',
+      date_flex: s['Date flexibility'] ?? 'Exact date',
+      start_time: s['Start time'] ?? '',
+      venue: s['Venue'] ?? '',
+      location: s['Location'] ?? '',
+      duration: s['Coverage duration'] ?? '',
+      details: detailKeys.filter((k) => s[k]).map((k) => `${k}: ${s[k]}`).join('\n'),
+      customer_name: v.name.trim(),
+      first_name: v.name.trim().split(/\s+/)[0] ?? '',
+      customer_email: v.email.trim(),
+      customer_phone: v.phone,
+      relationship: v.relationship,
+      budget: v.budget,
+      notes: v.notes,
+      consent: `Consent: ${consent}.`,
+    }
+    return { email, formspree }
   }, [v])
 
   const submit = async (force = false) => {
@@ -236,7 +263,7 @@ export default function BookingWizard() {
     }
     setStatus('sending')
     setSubmitError('')
-    const res = await submitToFormspree(payload)
+    const res = await sendForm('booking', payload)
     if (res.ok) {
       try {
         sessionStorage.setItem(FINGERPRINT_KEY, fingerprint)

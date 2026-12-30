@@ -51,12 +51,23 @@ export const site = {
   },
 
   /**
-   * Booking + contact forms are delivered by Formspree (https://formspree.io).
-   * Paste ONLY the form ID — the part after /f/ in your Formspree endpoint,
-   * e.g. endpoint https://formspree.io/f/xyzabcd  →  formspreeId: 'xyzabcd'
-   * This ID is safe to publish. Never put passwords or API keys in this file.
+   * How the booking + contact forms reach your inbox.
+   *
+   * EmailJS (https://www.emailjs.com) sends the branded emails designed in /email-templates.
+   * Its *public* key is made to be used in websites, so it's safe here. Never paste the
+   * EmailJS *private* key, or any password, into this file.
+   *
+   * Formspree (https://formspree.io) is the backup: if EmailJS is down or out of quota,
+   * the form is sent through Formspree instead (plain-style email, same inbox).
+   * Paste ONLY the form ID: endpoint https://formspree.io/f/xyzabcd  →  formspreeId: 'xyzabcd'
    */
   forms: {
+    emailjs: {
+      publicKey: 'qI5IGnoNodYra-3zl',
+      serviceId: 'service_e3npcly',
+      bookingTemplateId: 'template_dvg98wx',
+      contactTemplateId: 'template_ojiwkgf',
+    },
     formspreeId: 'meaknbay',
   },
 
