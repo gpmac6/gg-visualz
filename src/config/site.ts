@@ -57,7 +57,7 @@ export const site = {
    * This ID is safe to publish. Never put passwords or API keys in this file.
    */
   forms: {
-    formspreeId: '',
+    formspreeId: 'meaknbay',
   },
 
   /** Social links. Paste full URLs. Empty ones are hidden. */
