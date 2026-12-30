@@ -56,7 +56,7 @@ npm run brand        # regenerate the temporary logo, favicon, icons, share card
 - `photos/` holds the source images, which are never served directly. `scripts/optimize-images.mjs` writes WebP files at 480/960/1600/2400px plus a 1200×630 share image to `public/photography/`, strips all metadata (including GPS), and records sizes and blur previews in `src/generated/image-manifest.json`. Both outputs are git-ignored and rebuilt in CI, which caches them.
 - `src/lib/content.ts` merges the config files, hides anything empty or unpublished, and only swaps in labelled placeholders in preview mode.
 - `scripts/postbuild.mjs` writes a real `index.html` for every route (so refreshes and shared links work on GitHub Pages without 404s), each with its own title, description, Open Graph and JSON-LD. It also writes `404.html`, `sitemap.xml` and `robots.txt` (which blocks AI crawlers if enabled).
-- The 3D lens (`src/components/three/LensCanvas.tsx`) is generated entirely in code, with no third-party models. It loads lazily and only on desktop-class devices with WebGL and no reduced-motion preference. Everyone else gets a lightweight SVG aperture.
+- The homepage lens section (`src/components/home/LensReveal.tsx`) uses the lens photo in `public/media/`, cut out from `design/lens-source.png` by `npm run lens` (`scripts/build-lens.mjs`). It runs on plain CSS transforms, so it works on phones too; visitors with reduced motion turned on get a still version.
 - Forms post to Formspree from the browser. No API keys or credentials are in this repo, and none are needed.
 
 ### Project structure
@@ -64,7 +64,7 @@ npm run brand        # regenerate the temporary logo, favicon, icons, share card
 photos/                 Source photos (by sport/collection)
 public/branding/        Logo + monogram SVGs (light/dark), share card
 src/config/             ← all editable content
-src/components/         UI (layout, home, media, booking, three, brand)
+src/components/         UI (layout, home, media, booking, brand)
 src/pages/              Routes
 scripts/                Image pipeline, brand generator, post-build
 .github/workflows/      GitHub Pages deployment

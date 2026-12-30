@@ -1,5 +1,5 @@
 import { ButtonLink } from '../components/ui/Button.tsx'
-import { SvgIris } from '../components/home/LensReveal.tsx'
+import { SvgIris } from '../components/media/SvgIris.tsx'
 import { usePageMeta } from '../lib/hooks.ts'
 
 export default function NotFound() {

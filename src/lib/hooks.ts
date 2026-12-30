@@ -15,31 +15,6 @@ export function useMediaQuery(query: string) {
 
 export const useReducedMotionPref = () => useMediaQuery('(prefers-reduced-motion: reduce)')
 
-let webglCache: boolean | null = null
-export function supportsWebGL() {
-  if (webglCache !== null) return webglCache
-  try {
-    const c = document.createElement('canvas')
-    webglCache = !!(c.getContext('webgl2') || c.getContext('webgl'))
-  } catch {
-    webglCache = false
-  }
-  return webglCache
-}
-
-/** Desktop-class device where the 3D experience runs. Everyone else gets the static version. */
-export function useCan3D() {
-  const desktop = useMediaQuery('(min-width: 1024px) and (pointer: fine)')
-  const reduced = useReducedMotionPref()
-  const [ok, setOk] = useState(false)
-  useEffect(() => {
-    const lowMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    setOk(desktop && !reduced && supportsWebGL() && !(lowMemory && lowMemory < 4) && !saveData)
-  }, [desktop, reduced])
-  return ok
-}
-
 function setMeta(selector: string, attr: string, value: string) {
   let el = document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector)
   if (!el) return

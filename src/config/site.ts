@@ -85,6 +85,17 @@ export const site = {
     photos: [] as { src: string; alt: string }[],
   },
 
+  /**
+   * The camera lens in the homepage scroll section. Scrolling flies into its glass and opens onto
+   * your first featured photo. To use a different lens image, see scripts/build-lens.mjs.
+   */
+  lens: {
+    src: 'media/lens-632.webp',
+    srcSet: 'media/lens-632.webp 632w, media/lens-948.webp 948w',
+    /** Radius of the front glass as a fraction of the image width; the photo opens out of this circle. */
+    glassRadius: 0.19,
+  },
+
   /** Photos for the "THROUGH MY LENS." section on the homepage (6–10 is ideal). */
   featured: [] as FeaturedPhoto[],
 

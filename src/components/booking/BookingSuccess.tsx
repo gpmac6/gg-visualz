@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
-import { SvgIris } from '../home/LensReveal.tsx'
+import { SvgIris } from '../media/SvgIris.tsx'
 import { ButtonLink } from '../ui/Button.tsx'
 import Logo from '../brand/Logo.tsx'
 import { useReducedMotionPref } from '../../lib/hooks.ts'
